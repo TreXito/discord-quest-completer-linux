@@ -60,7 +60,9 @@ const { logs, addLog, clearLogs } = useGlobalState();
 
 function discordTest() {
 
-    const appIdCode = '1361728268088381706';
+    // Overwatch (a normal, already-detectable app) so the RPC test never
+    // shows an unrelated or adult application in Discord activity.
+    const appIdCode = '356875221078245376';
 
     if (isConnected.value) {
         console.log('Disconnecting from Discord');
@@ -72,9 +74,8 @@ function discordTest() {
     invoke('connect_to_discord_rpc_3', {
         activity_json: JSON.stringify({
             app_id: appIdCode,
-            details: 'Jhabol',
-            // details: 'xmonad -> dwm -> spectrwm -> i3 -> bspwm -> qtile -> hyrpland -> xfce -> gnome -> sway',
-            state: "/jhabol",
+            details: 'Discord Quest Completer',
+            state: '/playground',
             activity_kind: ActivityKind.Watching,
             timestamp: createAgoTimestamp('1h 30m')
         }),
